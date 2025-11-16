@@ -11,7 +11,7 @@ import {
   SidebarMenuButton,
   SidebarFooter,
 } from "@/components/ui/sidebar";
-import { LayoutDashboard, Users, SlidersHorizontal, FileText, CircleDollarSign, BarChart, Settings, LogOut } from "lucide-react";
+import { LayoutDashboard, Users, SlidersHorizontal, FileText, CircleDollarSign, BarChart, Settings, LogOut, Briefcase } from "lucide-react";
 
 const menuItems = [
   { href: "/dashboard", label: "الرئيسية", icon: LayoutDashboard },
@@ -21,6 +21,7 @@ const menuItems = [
   { href: "/invoices", label: "الفواتير", icon: FileText },
   { href: "/payments", label: "السداد", icon: CircleDollarSign },
   { href: "/reports", label: "التقارير", icon: BarChart },
+  { href: "/employees", label: "الموظفون", icon: Briefcase },
 ];
 
 export function AppSidebar() {

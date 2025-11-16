@@ -41,3 +41,30 @@ export const readings: Reading[] = [
 ]
 
 export const averageConsumption = 11;
+
+export type Employee = {
+    id: string;
+    name: string;
+    jobTitle: string;
+    salary: number;
+};
+
+export const employees: Employee[] = [
+    { id: 'EMP001', name: 'عبدالرحمن قائد', jobTitle: 'مدير النظام', salary: 150000 },
+    { id: 'EMP002', name: 'علي محسن', jobTitle: 'موزع فواتير', salary: 80000 },
+    { id: 'EMP003', name: 'صالح أحمد', jobTitle: 'قارئ عدادات', salary: 75000 },
+];
+
+export type Withdrawal = {
+    id: string;
+    description: string;
+    amount: number;
+    date: string;
+    withdrawnBy: string;
+}
+
+export const withdrawals: Withdrawal[] = [
+    { id: 'WD001', description: 'مصاريف تشغيلية', amount: 50000, date: '2024-06-05', withdrawnBy: 'عبدالرحمن قائد' },
+    { id: 'WD002', description: 'شراء مضخة جديدة', amount: 250000, date: '2024-05-20', withdrawnBy: 'عبدالرحمن قائد' },
+    { id: 'WD003', description: 'أجور نقل', amount: 15000, date: '2024-05-15', withdrawnBy: 'علي محسن' },
+];

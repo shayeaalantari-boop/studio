@@ -1,20 +1,100 @@
+import { subscribers } from "@/lib/data";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Button } from "@/components/ui/button";
+import { MoreHorizontal, PlusCircle, Receipt } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { CircleDollarSign } from "lucide-react";
 
 export default function PaymentsPage() {
-    return (
-        <Card>
-            <CardHeader>
-                <CardTitle>إدارة السداد</CardTitle>
-                <CardDescription>سيتم عرض واجهة إدارة عمليات السداد هنا.</CardDescription>
-            </CardHeader>
-            <CardContent>
-                <div className="flex flex-col items-center justify-center text-center text-muted-foreground h-64 border-2 border-dashed rounded-lg">
-                    <CircleDollarSign className="w-16 h-16 mb-4" />
-                    <h3 className="text-lg font-semibold">قيد الإنشاء</h3>
-                    <p>هذه الميزة قيد التطوير حاليًا.</p>
+    const payments = subscribers
+        .filter(sub => sub.balance > -500) // Mocking some recent payments
+        .map(sub => ({
+            id: `PAY-${sub.id}-${Math.floor(Math.random() * 1000)}`,
+            subscriberName: sub.name,
+            meterNumber: sub.meterNumber,
+            amount: -1 * sub.balance,
+            date: new Date(new Date(sub.lastReadingDate).getTime() + 2 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], // Mock payment date
+            method: 'كاش'
+        }));
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight">السداد</h1>
+          <p className="text-muted-foreground">
+            إدارة عمليات سداد الفواتير.
+          </p>
+        </div>
+        <div className="flex gap-2">
+          <Button>
+            <PlusCircle className="ml-2 h-4 w-4" />
+            إضافة دفعة سداد
+          </Button>
+        </div>
+      </div>
+      <Card>
+        <CardHeader>
+            <div className="flex items-center justify-between">
+                <div>
+                    <CardTitle>عمليات السداد الأخيرة</CardTitle>
+                    <CardDescription>
+                        تم العثور على {payments.length} عملية سداد.
+                    </CardDescription>
                 </div>
-            </CardContent>
-        </Card>
-    );
+                 <Input placeholder="بحث باسم المشترك..." className="max-w-sm" />
+            </div>
+        </CardHeader>
+        <CardContent>
+            <Table>
+            <TableHeader>
+                <TableRow>
+                    <TableHead>#</TableHead>
+                    <TableHead>المشترك</TableHead>
+                    <TableHead>تاريخ السداد</TableHead>
+                    <TableHead>المبلغ (ر.ي)</TableHead>
+                    <TableHead>طريقة الدفع</TableHead>
+                    <TableHead><span className="sr-only">Actions</span></TableHead>
+                </TableRow>
+            </TableHeader>
+            <TableBody>
+                {payments.map((payment) => (
+                <TableRow key={payment.id}>
+                    <TableCell className="font-medium">{payment.id}</TableCell>
+                    <TableCell>{payment.subscriberName}</TableCell>
+                    <TableCell>{payment.date}</TableCell>
+                    <TableCell>{payment.amount.toLocaleString()}</TableCell>
+                    <TableCell>{payment.method}</TableCell>
+                    <TableCell>
+                    <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                        <Button aria-haspopup="true" size="icon" variant="ghost">
+                            <MoreHorizontal className="h-4 w-4" />
+                            <span className="sr-only">Toggle menu</span>
+                        </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                            <DropdownMenuLabel>إجراءات</DropdownMenuLabel>
+                            <DropdownMenuItem>
+                                <Receipt className="ml-2 h-4 w-4" />
+                                طباعة الإيصال
+                            </DropdownMenuItem>
+                        </DropdownMenuContent>
+                    </DropdownMenu>
+                    </TableCell>
+                </TableRow>
+                ))}
+            </TableBody>
+            </Table>
+        </CardContent>
+      </Card>
+    </div>
+  );
 }

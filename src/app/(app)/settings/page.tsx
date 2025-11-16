@@ -1,11 +1,37 @@
+'use client';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Separator } from "@/components/ui/separator";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+  DropdownMenuSeparator
+} from "@/components/ui/dropdown-menu";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { MoreHorizontal, PlusCircle } from "lucide-react";
+import { useState } from "react";
+
+const fieldWorkers = [
+    { id: 'FW001', name: 'علي محسن', username: 'ali.mohsen' },
+    { id: 'FW002', name: 'صالح أحمد', username: 'saleh.ahmed' },
+];
 
 export default function SettingsPage() {
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
+
   return (
     <div className="space-y-6">
       <div>
@@ -14,9 +40,10 @@ export default function SettingsPage() {
           قم بإدارة إعدادات حسابك وتفضيلات النظام.
         </p>
       </div>
-      <Tabs defaultValue="account" className="w-full">
-        <TabsList>
+      <Tabs defaultValue="account" className="w-full" dir="rtl">
+        <TabsList className="grid w-full grid-cols-4">
           <TabsTrigger value="account">الحساب</TabsTrigger>
+          <TabsTrigger value="field_accounts">حسابات الميدان</TabsTrigger>
           <TabsTrigger value="system">النظام</TabsTrigger>
           <TabsTrigger value="gateways">بوابات الإرسال</TabsTrigger>
         </TabsList>
@@ -45,6 +72,56 @@ export default function SettingsPage() {
               <CardFooter className="border-t px-6 py-4">
                 <Button>حفظ كلمة المرور</Button>
               </CardFooter>
+            </Card>
+        </TabsContent>
+        <TabsContent value="field_accounts">
+            <Card>
+              <CardHeader className="flex flex-row items-center justify-between">
+                <div>
+                    <CardTitle>حسابات العامل الميداني</CardTitle>
+                    <CardDescription>إنشاء وحذف وتعديل حسابات لتطبيق الموزع.</CardDescription>
+                </div>
+                <DialogTrigger asChild>
+                    <Button>
+                        <PlusCircle className="ml-2 h-4 w-4" />
+                        إضافة حساب
+                    </Button>
+                </DialogTrigger>
+              </CardHeader>
+              <CardContent>
+                <Table>
+                    <TableHeader>
+                        <TableRow>
+                            <TableHead>الاسم الكامل</TableHead>
+                            <TableHead>اسم المستخدم</TableHead>
+                            <TableHead><span className="sr-only">Actions</span></TableHead>
+                        </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                        {fieldWorkers.map((worker) => (
+                            <TableRow key={worker.id}>
+                                <TableCell className="font-medium">{worker.name}</TableCell>
+                                <TableCell>{worker.username}</TableCell>
+                                <TableCell>
+                                    <DropdownMenu>
+                                        <DropdownMenuTrigger asChild>
+                                        <Button aria-haspopup="true" size="icon" variant="ghost">
+                                            <MoreHorizontal className="h-4 w-4" />
+                                            <span className="sr-only">Toggle menu</span>
+                                        </Button>
+                                        </DropdownMenuTrigger>
+                                        <DropdownMenuContent align="end">
+                                            <DropdownMenuLabel>إجراءات</DropdownMenuLabel>
+                                            <DropdownMenuItem>تعديل</DropdownMenuItem>
+                                            <DropdownMenuItem className="text-destructive">حذف</DropdownMenuItem>
+                                        </DropdownMenuContent>
+                                    </DropdownMenu>
+                                </TableCell>
+                            </TableRow>
+                        ))}
+                    </TableBody>
+                </Table>
+              </CardContent>
             </Card>
         </TabsContent>
         <TabsContent value="system">
@@ -90,6 +167,35 @@ export default function SettingsPage() {
             </Card>
         </TabsContent>
       </Tabs>
+      <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+            <DialogContent className="sm:max-w-[425px]">
+                <DialogHeader>
+                    <DialogTitle>إضافة حساب عامل ميداني</DialogTitle>
+                    <DialogDescription>
+                        أدخل تفاصيل الحساب الجديد.
+                    </DialogDescription>
+                </DialogHeader>
+                <div className="grid gap-4 py-4">
+                    <div className="space-y-2">
+                        <Label htmlFor="name">الاسم الكامل</Label>
+                        <Input id="name" placeholder="مثال: محمد عبدالله" />
+                    </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="username">اسم المستخدم</Label>
+                        <Input id="username" placeholder="مثال: moh.abd" />
+                    </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="password">كلمة المرور</Label>
+                        <Input id="password" type="password" />
+                    </div>
+                </div>
+                <Button onClick={() => setIsDialogOpen(false)}>
+                    حفظ الحساب
+                </Button>
+            </DialogContent>
+      </Dialog>
     </div>
   );
 }
+
+    

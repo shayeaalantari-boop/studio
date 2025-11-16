@@ -1,8 +1,6 @@
-
 'use client'
 import { employees, withdrawals } from "@/lib/data";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { MoreHorizontal, PlusCircle, FileText, ArrowDownCircle } from "lucide-react";
 import {
@@ -31,6 +29,7 @@ type Employee = typeof employees[0];
 
 export default function EmployeesPage() {
     const [selectedEmployee, setSelectedEmployee] = useState<Employee | null>(null);
+    const [isStatementDialogOpen, setIsStatementDialogOpen] = useState(false);
 
   return (
     <div className="space-y-4">
@@ -90,12 +89,13 @@ export default function EmployeesPage() {
                                 <DropdownMenuContent align="end">
                                 <DropdownMenuLabel>إجراءات</DropdownMenuLabel>
                                 <DropdownMenuItem>تعديل</DropdownMenuItem>
-                                <DialogTrigger asChild>
-                                    <DropdownMenuItem onClick={() => setSelectedEmployee(employee)}>
-                                        <FileText className="ml-2 h-4 w-4" />
-                                        كشف حساب
-                                    </DropdownMenuItem>
-                                </DialogTrigger>
+                                 <DropdownMenuItem onClick={() => {
+                                     setSelectedEmployee(employee);
+                                     setIsStatementDialogOpen(true);
+                                 }}>
+                                    <FileText className="ml-2 h-4 w-4" />
+                                    كشف حساب
+                                </DropdownMenuItem>
                                 <DropdownMenuSeparator />
                                 <DropdownMenuItem className="text-destructive">حذف</DropdownMenuItem>
                                 </DropdownMenuContent>
@@ -139,7 +139,7 @@ export default function EmployeesPage() {
             </Card>
         </div>
       </div>
-       <Dialog onOpenChange={(open) => !open && setSelectedEmployee(null)}>
+       <Dialog open={isStatementDialogOpen} onOpenChange={setIsStatementDialogOpen}>
         <DialogContent className="sm:max-w-[425px]">
             <DialogHeader>
             <DialogTitle>كشف حساب شهري</DialogTitle>
@@ -157,7 +157,7 @@ export default function EmployeesPage() {
                     <DatePicker />
                 </div>
             </div>
-            <Button>
+            <Button onClick={() => setIsStatementDialogOpen(false)}>
                 <FileText className="ml-2 h-4 w-4" />
                 توليد التقرير
             </Button>
@@ -166,4 +166,3 @@ export default function EmployeesPage() {
     </div>
   );
 }
-

@@ -2,6 +2,7 @@ export type Subscriber = {
   id: string;
   name: string;
   meterNumber: string;
+  phoneNumber: string;
   status: 'active' | 'inactive' | 'suspended' | 'disconnected';
   balance: number;
   lastReading: number;
@@ -10,14 +11,14 @@ export type Subscriber = {
 };
 
 export const subscribers: Subscriber[] = [
-  { id: 'USR001', name: 'محمد علي', meterNumber: 'MTR001', status: 'active', balance: -500, lastReading: 1205, lastReadingDate: '2024-05-01', address: 'شارع تعز، صنعاء' },
-  { id: 'USR002', name: 'فاطمة الزهراء', meterNumber: 'MTR002', status: 'active', balance: 0, lastReading: 850, lastReadingDate: '2024-05-01', address: 'حي الأصبحي، صنعاء' },
-  { id: 'USR003', name: 'أحمد خالد', meterNumber: 'MTR003', status: 'inactive', balance: 2500, lastReading: 340, lastReadingDate: '2023-12-01', address: 'شارع الخمسين، صنعاء' },
-  { id: 'USR004', name: 'سارة عبدالله', meterNumber: 'MTR004', status: 'suspended', balance: -12000, lastReading: 2100, lastReadingDate: '2024-05-01', address: 'حدة، صنعاء' },
-  { id: 'USR005', name: 'يوسف حسن', meterNumber: 'MTR005', status: 'disconnected', balance: -35000, lastReading: 1500, lastReadingDate: '2024-02-01', address: 'شارع الرباط، صنعاء' },
-  { id: 'USR006', name: 'ليلى مراد', meterNumber: 'MTR006', status: 'active', balance: -200, lastReading: 950, lastReadingDate: '2024-05-01', address: 'شملان، صنعاء' },
-  { id: 'USR007', name: 'خالد وليد', meterNumber: 'MTR007', status: 'active', balance: 0, lastReading: 1300, lastReadingDate: '2024-05-01', address: 'شارع المطار، صنعاء' },
-  { id: 'USR008', name: 'نورة سالم', meterNumber: 'MTR008', status: 'inactive', balance: 0, lastReading: 500, lastReadingDate: '2024-01-01', address: 'الصافية، صنعاء' },
+  { id: 'USR001', name: 'محمد علي', meterNumber: 'MTR001', phoneNumber: '777111222', status: 'active', balance: -500, lastReading: 1205, lastReadingDate: '2024-05-01', address: 'شارع تعز، صنعاء' },
+  { id: 'USR002', name: 'فاطمة الزهراء', meterNumber: 'MTR002', phoneNumber: '777333444', status: 'active', balance: 0, lastReading: 850, lastReadingDate: '2024-05-01', address: 'حي الأصبحي، صنعاء' },
+  { id: 'USR003', name: 'أحمد خالد', meterNumber: 'MTR003', phoneNumber: '777555666', status: 'inactive', balance: 2500, lastReading: 340, lastReadingDate: '2023-12-01', address: 'شارع الخمسين، صنعاء' },
+  { id: 'USR004', name: 'سارة عبدالله', meterNumber: 'MTR004', phoneNumber: '777777888', status: 'suspended', balance: -12000, lastReading: 2100, lastReadingDate: '2024-05-01', address: 'حدة، صنعاء' },
+  { id: 'USR005', name: 'يوسف حسن', meterNumber: 'MTR005', phoneNumber: '777999000', status: 'disconnected', balance: -35000, lastReading: 1500, lastReadingDate: '2024-02-01', address: 'شارع الرباط، صنعاء' },
+  { id: 'USR006', name: 'ليلى مراد', meterNumber: 'MTR006', phoneNumber: '777123456', status: 'active', balance: -200, lastReading: 950, lastReadingDate: '2024-05-01', address: 'شملان، صنعاء' },
+  { id: 'USR007', name: 'خالد وليد', meterNumber: 'MTR007', phoneNumber: '777654321', status: 'active', balance: 0, lastReading: 1300, lastReadingDate: '2024-05-01', address: 'شارع المطار، صنعاء' },
+  { id: 'USR008', name: 'نورة سالم', meterNumber: 'MTR008', phoneNumber: '777888999', status: 'inactive', balance: 0, lastReading: 500, lastReadingDate: '2024-01-01', address: 'الصافية، صنعاء' },
 ];
 
 export type Reading = {

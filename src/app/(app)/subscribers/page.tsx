@@ -58,8 +58,10 @@ export default function SubscribersPage() {
             <Table>
             <TableHeader>
                 <TableRow>
+                <TableHead>رقم المشترك</TableHead>
                 <TableHead>الاسم</TableHead>
                 <TableHead>رقم العداد</TableHead>
+                <TableHead>رقم الهاتف</TableHead>
                 <TableHead>الحالة</TableHead>
                 <TableHead className="hidden md:table-cell">الرصيد (ر.ي)</TableHead>
                 <TableHead><span className="sr-only">Actions</span></TableHead>
@@ -68,8 +70,10 @@ export default function SubscribersPage() {
             <TableBody>
                 {subscribers.map((subscriber) => (
                 <TableRow key={subscriber.id}>
-                    <TableCell className="font-medium">{subscriber.name}</TableCell>
+                    <TableCell className="font-medium">{subscriber.id}</TableCell>
+                    <TableCell>{subscriber.name}</TableCell>
                     <TableCell>{subscriber.meterNumber}</TableCell>
+                    <TableCell>{subscriber.phoneNumber}</TableCell>
                     <TableCell>
                     <Badge variant={statusMap[subscriber.status].variant as any}>
                         {statusMap[subscriber.status].label}

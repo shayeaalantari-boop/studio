@@ -3,8 +3,9 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { readings as recentReadings } from "@/lib/data";
-import { AlertCircle, FileUp, Download } from "lucide-react";
+import { AlertCircle, FileUp, Download, Edit } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 export default function ReadingsPage() {
   return (
@@ -44,16 +45,21 @@ export default function ReadingsPage() {
         <div className="md:col-span-2">
             <Card>
             <CardHeader>
-                <CardTitle>القراءات الأخيرة</CardTitle>
+                <CardTitle>إدخال سريع للقراءات</CardTitle>
+                 <CardDescription>
+                    أدخل القراءات الجديدة للمشتركين مباشرة في الجدول.
+                </CardDescription>
             </CardHeader>
             <CardContent>
                 <Table>
                 <TableHeader>
                     <TableRow>
                     <TableHead>المشترك</TableHead>
-                    <TableHead>القراءة الحالية</TableHead>
+                    <TableHead>القراءة السابقة</TableHead>
+                    <TableHead>القراءة الجديدة</TableHead>
                     <TableHead>الاستهلاك</TableHead>
                     <TableHead>الحالة</TableHead>
+                    <TableHead>تعديل</TableHead>
                     </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -63,7 +69,10 @@ export default function ReadingsPage() {
                         <div className="font-medium">{reading.subscriberName}</div>
                         <div className="text-sm text-muted-foreground">{reading.meterNumber}</div>
                         </TableCell>
-                        <TableCell>{reading.readingValue} وحدة</TableCell>
+                        <TableCell>{reading.readingValue - reading.consumption} وحدة</TableCell>
+                        <TableCell>
+                            <Input type="number" defaultValue={reading.readingValue} className="w-24" />
+                        </TableCell>
                         <TableCell>{reading.consumption} وحدة</TableCell>
                         <TableCell>
                         {reading.anomalous ? (
@@ -75,10 +84,18 @@ export default function ReadingsPage() {
                             <Badge variant="success">عادي</Badge>
                         )}
                         </TableCell>
+                         <TableCell>
+                            <Button variant="ghost" size="icon">
+                                <Edit className="h-4 w-4" />
+                            </Button>
+                        </TableCell>
                     </TableRow>
                     ))}
                 </TableBody>
                 </Table>
+                 <div className="flex justify-end mt-4">
+                    <Button>حفظ كل القراءات</Button>
+                </div>
             </CardContent>
             </Card>
         </div>

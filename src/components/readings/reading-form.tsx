@@ -65,11 +65,11 @@ export function ReadingForm() {
                 variant: 'destructive',
              });
         } else {
-            toast({
-                title: 'تم التحليل بنجاح',
+             toast({
+                title: 'تم حفظ القراءة بنجاح',
                 description: 'القراءة المدخلة تبدو طبيعية.',
                 className: 'bg-success text-success-foreground'
-            })
+            });
         }
     } catch (error) {
         console.error(error);
@@ -130,7 +130,7 @@ export function ReadingForm() {
         )}
         <Button type="submit" disabled={isLoading} className="w-full">
           {isLoading && <Loader2 className="ml-2 h-4 w-4 animate-spin" />}
-          تحليل القراءة
+          حفظ القراءة
         </Button>
       </form>
     </Form>

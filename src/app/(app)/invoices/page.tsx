@@ -56,6 +56,10 @@ export default function InvoicesPage() {
                 <Printer className="ml-2 h-4 w-4" />
                 طباعة المحدد
             </Button>
+             <Button variant="outline">
+                <Printer className="ml-2 h-4 w-4" />
+                طباعة الكل
+            </Button>
             <Button variant="outline">
                 <MessageSquareText className="ml-2 h-4 w-4" />
                 إرسال إشعار للكل
@@ -122,6 +126,10 @@ export default function InvoicesPage() {
                                 <Printer className="ml-2 h-4 w-4" />
                                 طباعة
                             </DropdownMenuItem>
+                             <DropdownMenuItem>
+                                <MessageSquareText className="ml-2 h-4 w-4" />
+                                إرسال إشعار
+                            </DropdownMenuItem>
                             <DropdownMenuItem>عرض التفاصيل</DropdownMenuItem>
                         </DropdownMenuContent>
                     </DropdownMenu>
@@ -130,6 +138,30 @@ export default function InvoicesPage() {
                 ))}
             </TableBody>
             </Table>
+        </CardContent>
+      </Card>
+      <Card className="hidden print:block">
+        <CardHeader>
+            <CardTitle>طباعة الفواتير</CardTitle>
+        </CardHeader>
+        <CardContent>
+            <div className="grid grid-cols-2 gap-4">
+            {invoices.slice(0, 4).map(invoice => (
+                 <div key={invoice.id} className="border p-4 rounded-lg space-y-2 text-sm break-inside-avoid">
+                    <div className="flex justify-between items-center">
+                        <h3 className="font-bold">فاتورة استهلاك مياه</h3>
+                        <p>{`#${invoice.id}`}</p>
+                    </div>
+                    <div className="grid grid-cols-2 gap-x-4">
+                        <p><span className="font-semibold">المشترك:</span> {invoice.subscriberName}</p>
+                        <p><span className="font-semibold">رقم العداد:</span> {invoice.meterNumber}</p>
+                        <p><span className="font-semibold">التاريخ:</span> {invoice.date}</p>
+                        <p><span className="font-semibold">المبلغ:</span> {invoice.amount.toLocaleString()} ر.ي</p>
+                    </div>
+                     <p className="text-center text-xs pt-2">شكرًا لتعاونكم - نظام عقار لإدارة المياه</p>
+                 </div>
+            ))}
+            </div>
         </CardContent>
       </Card>
     </div>

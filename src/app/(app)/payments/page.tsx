@@ -1,7 +1,7 @@
 import { subscribers } from "@/lib/data";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
-import { MoreHorizontal, PlusCircle, Receipt } from "lucide-react";
+import { MoreHorizontal, PlusCircle, Receipt, MessageSquareText } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -14,9 +14,10 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 
 export default function PaymentsPage() {
     const payments = subscribers
-        .filter(sub => sub.balance > -500) // Mocking some recent payments
+        .filter(sub => sub.balance > -1000) // Mocking some recent payments
         .map(sub => ({
             id: `PAY-${sub.id}-${Math.floor(Math.random() * 1000)}`,
+            receiptNumber: `RCPT-${String(Math.floor(Math.random() * 9000) + 1000)}`,
             subscriberName: sub.name,
             meterNumber: sub.meterNumber,
             amount: -1 * sub.balance,
@@ -56,7 +57,7 @@ export default function PaymentsPage() {
             <Table>
             <TableHeader>
                 <TableRow>
-                    <TableHead>#</TableHead>
+                    <TableHead>رقم السند</TableHead>
                     <TableHead>المشترك</TableHead>
                     <TableHead>تاريخ السداد</TableHead>
                     <TableHead>المبلغ (ر.ي)</TableHead>
@@ -67,7 +68,7 @@ export default function PaymentsPage() {
             <TableBody>
                 {payments.map((payment) => (
                 <TableRow key={payment.id}>
-                    <TableCell className="font-medium">{payment.id}</TableCell>
+                    <TableCell className="font-medium">{payment.receiptNumber}</TableCell>
                     <TableCell>{payment.subscriberName}</TableCell>
                     <TableCell>{payment.date}</TableCell>
                     <TableCell>{payment.amount.toLocaleString()}</TableCell>
@@ -85,6 +86,10 @@ export default function PaymentsPage() {
                             <DropdownMenuItem>
                                 <Receipt className="ml-2 h-4 w-4" />
                                 طباعة الإيصال
+                            </DropdownMenuItem>
+                             <DropdownMenuItem>
+                                <MessageSquareText className="ml-2 h-4 w-4" />
+                                إرسال إشعار السداد
                             </DropdownMenuItem>
                         </DropdownMenuContent>
                     </DropdownMenu>

@@ -2,7 +2,7 @@ import { readings, subscribers } from "@/lib/data";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { MoreHorizontal, PlusCircle, Printer } from "lucide-react";
+import { MoreHorizontal, PlusCircle, Printer, MessageSquareText } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -12,6 +12,8 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
+
 
 const statusMap = {
   paid: { label: 'مدفوعة', variant: 'success' },
@@ -49,7 +51,15 @@ export default function InvoicesPage() {
             إدارة فواتير استهلاك المياه.
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+            <Button variant="outline">
+                <Printer className="ml-2 h-4 w-4" />
+                طباعة المحدد
+            </Button>
+            <Button variant="outline">
+                <MessageSquareText className="ml-2 h-4 w-4" />
+                إرسال إشعار للكل
+            </Button>
           <Button>
             <PlusCircle className="ml-2 h-4 w-4" />
             إصدار فاتورة جديدة
@@ -72,6 +82,9 @@ export default function InvoicesPage() {
             <Table>
             <TableHeader>
                 <TableRow>
+                    <TableHead className="w-[50px]">
+                      <Checkbox />
+                    </TableHead>
                     <TableHead>رقم الفاتورة</TableHead>
                     <TableHead>المشترك</TableHead>
                     <TableHead>تاريخ الإصدار</TableHead>
@@ -83,6 +96,9 @@ export default function InvoicesPage() {
             <TableBody>
                 {invoices.map((invoice) => (
                 <TableRow key={invoice.id}>
+                    <TableCell>
+                      <Checkbox />
+                    </TableCell>
                     <TableCell className="font-medium">{invoice.id}</TableCell>
                     <TableCell>{invoice.subscriberName}</TableCell>
                     <TableCell>{invoice.date}</TableCell>
